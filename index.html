@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karma Design Lab — Brand Strategy &amp; Web Design Studio in Dubai and Kerala</title>
+  <meta name="description" content="Karma Design Lab is a brand strategy and design studio in Dubai and Kochi, crafting elegant, engaging, SEO friendly websites for desktop and mobile." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@600,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- custom cursor -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label">View</span></div>
+
+  <div class="page">
+    <!-- ============ HEADER ============ -->
+    <header class="header" id="top">
+      <div class="header__inner">
+        <a href="#top" class="header__logo" aria-label="Karma Design Lab home">
+          <img src="assets/img/logo.png" alt="Karma Design Lab" width="180" height="55" />
+        </a>
+        <nav class="header__nav" aria-label="Primary">
+          <a href="#top" class="nav-link"><span class="roll">Home</span></a>
+          <a href="#about" class="nav-link"><span class="roll">About us</span></a>
+          <a href="#services" class="nav-link"><span class="roll">Services</span></a>
+          <a href="#works" class="nav-link"><span class="roll">Works</span></a>
+        </nav>
+        <a href="#contact" class="btn btn--white header__cta"><span class="roll">Contact us</span></a>
+        <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </header>
+
+    <!-- mobile menu -->
+    <div class="mobile-menu" aria-hidden="true">
+      <nav>
+        <a href="#top">Home</a>
+        <a href="#about">About us</a>
+        <a href="#services">Services</a>
+        <a href="#works">Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="mobile-menu__foot">sales@karmadesignlab.com<br />+971 55 359 3937</p>
+    </div>
+
+    <main class="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero hero--voxel">
+        <div class="hero__voxel" aria-hidden="true"></div>
+        <div class="hero__shade"></div>
+        <div class="container hero__content">
+          <div class="hero__intro hero-fade" data-delay="0.7">
+            <p class="hero__text">We take your ideas, blend them with our creativity and expertise, and craft websites that look beautiful and simply work.</p>
+            <p class="hero__status"><i></i>Studios in Kochi &amp; Dubai</p>
+          </div>
+
+          <div class="hero__main">
+            <p class="hero__eyebrow hero-fade" data-delay="0.3">Web &amp; branding studio — Kerala · UAE</p>
+            <h1 class="hero__title">
+              <span class="hero__line"><span class="split">YOUR</span></span>
+              <span class="hero__line hero__line--cycle">
+                <span class="cycler" data-words="BRANDING,DIGITAL,DESIGN,WEB,CREATIVE">BRANDING</span>
+              </span>
+              <span class="hero__line"><span class="split">STUDIO</span>
+                <svg class="asterisk" viewBox="0 0 100 100" aria-hidden="true">
+                  <rect x="40" y="0" width="20" height="100" rx="2" />
+                  <rect x="40" y="0" width="20" height="100" rx="2" transform="rotate(45 50 50)" />
+                  <rect x="40" y="0" width="20" height="100" rx="2" transform="rotate(90 50 50)" />
+                  <rect x="40" y="0" width="20" height="100" rx="2" transform="rotate(135 50 50)" />
+                </svg>
+              </span>
+            </h1>
+            <div class="hero__ctas hero-fade" data-delay="0.8">
+              <a href="#contact" class="btn btn--accent"><span class="roll">Start a project</span><svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              <a href="#works" class="btn btn--glass"><span class="roll">See our work</span></a>
+            </div>
+          </div>
+
+          <a href="#about" class="hero__scroll">Scroll<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
+        </div>
+      </section>
+
+      <!-- ============ WHO WE ARE ============ -->
+      <section class="about" id="about">
+        <div class="about__bg" data-parallax="0.12"><img src="assets/img/wave.jpg" alt="" /></div>
+        <div class="about__card reveal">
+          <p class="label">{Who we are}</p>
+          <p class="scrub-text" data-scrub>The brand strategy and design studio for people who love their craft</p>
+          <p class="about__text">We work with people who are as dedicated to their craft as we are to ours. And we do everything with our core values of honesty, hard work, and trust.</p>
+          <div class="marquee" aria-label="Platforms we build on">
+            <div class="marquee__track">
+              <span class="logo-word logo-word--mag">◆ Magento</span>
+              <span class="logo-word logo-word--woo">Woo<b>Commerce</b></span>
+              <span class="logo-word logo-word--oc">opencart<i>.</i></span>
+              <span class="logo-word logo-word--wp">Ⓦ WordPress</span>
+              <span class="logo-word logo-word--zen">zen<b>cart</b></span>
+              <span class="logo-word logo-word--cs">▦ cs.cart</span>
+              <span class="logo-word logo-word--jm">✱ Joomla!</span>
+            </div>
+          </div>
+          <a href="#services" class="btn btn--black"><span class="roll">Know more about us</span></a>
+        </div>
+      </section>
+
+      <!-- ============ SERVICES ============ -->
+      <section class="services dark" id="services">
+        <div class="sheen sheen--a" data-parallax="-0.15" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head">
+            <p class="label">{Expertise}</p>
+            <h2 class="title"><span class="line">Everything your</span><span class="line line--dim">brand needs online</span></h2>
+          </div>
+
+          <div class="stack">
+            <article class="svc" style="--i:0">
+              <div class="svc__inner">
+                <div class="svc__body">
+                  <div>
+                    <h3 class="svc__title">Web<br />Development</h3>
+                    <p class="svc__desc">We believe the foundation of a good website comes with an in-depth understanding of the basic functioning of the web.</p>
+                    <a href="services/web-development.html" class="btn btn--white svc__link"><span class="roll">Learn more</span></a>
+                  </div>
+                  <div class="svc__list"><span>(01)</span>
+                    <ul><li>Custom web applications</li><li>Front-end development</li><li>Back-end &amp; APIs</li><li>E-commerce development</li><li>Performance tuning</li><li>Maintenance &amp; support</li></ul>
+                  </div>
+                </div>
+                <div class="svc__media"><img src="assets/img/svc-dev.jpg" alt="Code on a developer's screen" loading="lazy" /></div>
+              </div>
+            </article>
+
+            <article class="svc" style="--i:1">
+              <div class="svc__inner">
+                <div class="svc__body">
+                  <div>
+                    <h3 class="svc__title">Web<br />Design</h3>
+                    <p class="svc__desc">We take your ideas and content, blend it with our creativity and expertise to output an attractive design for the web.</p>
+                    <a href="services/web-design.html" class="btn btn--white svc__link"><span class="roll">Learn more</span></a>
+                  </div>
+                  <div class="svc__list"><span>(02)</span>
+                    <ul><li>Website design</li><li>Responsive layouts</li><li>Landing pages</li><li>UX/UI design</li><li>Design systems</li><li>Prototyping</li></ul>
+                  </div>
+                </div>
+                <div class="svc__media"><img src="assets/img/svc-design.jpg" alt="Interface designs on a monitor" loading="lazy" /></div>
+              </div>
+            </article>
+
+            <article class="svc" style="--i:2">
+              <div class="svc__inner">
+                <div class="svc__body">
+                  <div>
+                    <h3 class="svc__title">Open Source<br />Development</h3>
+                    <p class="svc__desc">If you want us to build your site on an open source technology such as WordPress or Joomla, we are more than happy to do it.</p>
+                    <a href="services/open-source-development.html" class="btn btn--white svc__link"><span class="roll">Learn more</span></a>
+                  </div>
+                  <div class="svc__list"><span>(03)</span>
+                    <ul><li>WordPress</li><li>Joomla</li><li>Magento</li><li>WooCommerce</li><li>OpenCart</li><li>Theme &amp; plugin builds</li></ul>
+                  </div>
+                </div>
+                <div class="svc__media"><img src="assets/img/svc-opensource.jpg" alt="Laptop with code on a desk" loading="lazy" /></div>
+              </div>
+            </article>
+
+            <article class="svc" style="--i:3">
+              <div class="svc__inner">
+                <div class="svc__body">
+                  <div>
+                    <h3 class="svc__title">Search Engine<br />Optimization</h3>
+                    <p class="svc__desc">In today's world, the significance of SEO has become on par with advertising, or in some cases even higher.</p>
+                    <a href="services/seo.html" class="btn btn--white svc__link"><span class="roll">Learn more</span></a>
+                  </div>
+                  <div class="svc__list"><span>(04)</span>
+                    <ul><li>Technical SEO audits</li><li>On-page optimisation</li><li>Keyword research</li><li>Local SEO</li><li>Content strategy</li><li>Analytics &amp; reporting</li></ul>
+                  </div>
+                </div>
+                <div class="svc__media"><img src="assets/img/svc-seo.jpg" alt="Analytics dashboard on a laptop" loading="lazy" /></div>
+              </div>
+            </article>
+
+            <article class="svc" style="--i:4">
+              <div class="svc__inner">
+                <div class="svc__body">
+                  <div>
+                    <h3 class="svc__title">Digital<br />Marketing</h3>
+                    <p class="svc__desc">We put your brand in front of the right people, on the channels they use every day, and measure what brings results.</p>
+                    <a href="services/digital-marketing.html" class="btn btn--white svc__link"><span class="roll">Learn more</span></a>
+                  </div>
+                  <div class="svc__list"><span>(05)</span>
+                    <ul><li>Social media marketing</li><li>Google &amp; Meta ads</li><li>Pay-per-click campaigns</li><li>Email marketing</li><li>Content marketing</li><li>Campaign analytics</li></ul>
+                  </div>
+                </div>
+                <div class="svc__media"><img src="assets/img/svc-marketing.jpg" alt="Abstract flowing wave" loading="lazy" /></div>
+              </div>
+            </article>
+
+            <article class="svc" style="--i:5">
+              <div class="svc__inner">
+                <div class="svc__body">
+                  <div>
+                    <h3 class="svc__title">Hosting<br />Services</h3>
+                    <p class="svc__desc">The performance and optimisation tuning of your website is pointless if it isn't backed by good hosting services.</p>
+                    <a href="services/hosting.html" class="btn btn--white svc__link"><span class="roll">Learn more</span></a>
+                  </div>
+                  <div class="svc__list"><span>(06)</span>
+                    <ul><li>Managed hosting</li><li>Domain registration</li><li>SSL certificates</li><li>Business email</li><li>Backups &amp; security</li><li>Uptime monitoring</li></ul>
+                  </div>
+                </div>
+                <div class="svc__media"><img src="assets/img/svc-hosting.jpg" alt="Server racks in a data centre" loading="lazy" /></div>
+              </div>
+            </article>
+
+            <article class="svc" style="--i:6">
+              <div class="svc__inner">
+                <div class="svc__body">
+                  <div>
+                    <h3 class="svc__title">Graphic<br />Designing</h3>
+                    <p class="svc__desc">Graphic design is a visual representation of a message that should be both attractive and coherent to any user.</p>
+                    <a href="services/graphic-design.html" class="btn btn--white svc__link"><span class="roll">Learn more</span></a>
+                  </div>
+                  <div class="svc__list"><span>(07)</span>
+                    <ul><li>Brochures &amp; print</li><li>Packaging</li><li>Social media creatives</li><li>Illustration</li><li>Infographics</li><li>Posters &amp; signage</li></ul>
+                  </div>
+                </div>
+                <div class="svc__media"><img src="assets/img/svc-graphic.jpg" alt="Design tools and creative software" loading="lazy" /></div>
+              </div>
+            </article>
+
+            <article class="svc" style="--i:7">
+              <div class="svc__inner">
+                <div class="svc__body">
+                  <div>
+                    <h3 class="svc__title">Brand<br />Identity</h3>
+                    <p class="svc__desc">A strong brand is more than a logo. We shape how your business looks, sounds and feels, so people remember it.</p>
+                    <a href="services/branding.html" class="btn btn--white svc__link"><span class="roll">Learn more</span></a>
+                  </div>
+                  <div class="svc__list"><span>(08)</span>
+                    <ul><li>Brand strategy</li><li>Logo design</li><li>Visual identity</li><li>Brand guidelines</li><li>Naming &amp; tagline</li><li>Rebranding</li></ul>
+                  </div>
+                </div>
+                <div class="svc__media"><img src="assets/img/svc-branding.jpg" alt="Swirling clouds of colourful ink" loading="lazy" /></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WORKS ============ -->
+      <section class="works" id="works">
+        <div class="container">
+          <div class="section-head section-head--split">
+            <div>
+              <p class="label">{Featured portfolio}</p>
+              <h2 class="title"><span class="line">Recent projects</span><span class="line line--dim">we're proud of</span></h2>
+            </div>
+            <p class="section-head__aside reveal">Whether you need a web development solution or a fully custom project, we are capable of bringing it to life.</p>
+          </div>
+
+          <div class="projects">
+            <a href="https://karmadesignlab.com/works.html" class="project reveal" data-cursor="View">
+              <div class="project__media"><img src="assets/img/portfolio2.jpg" alt="Thymes Holidays website" loading="lazy" /></div>
+              <div class="project__info">
+                <h4>Thymes Holidays</h4>
+                <p class="project__meta">Web Design <i></i> Tourism</p>
+                <p class="project__desc">A travel website inviting visitors to discover Kerala, from backwaters to Kathakali.</p>
+              </div>
+              <span class="arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+            </a>
+            <a href="https://karmadesignlab.com/works.html" class="project reveal" data-delay="0.1" data-cursor="View">
+              <div class="project__media"><img src="assets/img/portfolio4.jpg" alt="D Koza leather branding" loading="lazy" /></div>
+              <div class="project__info">
+                <h4>D Koza</h4>
+                <p class="project__meta">Branding <i></i> Identity</p>
+                <p class="project__desc">A premium identity for an ultimate-leathers label, finished in gold foil and rich browns.</p>
+              </div>
+              <span class="arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+            </a>
+            <a href="https://karmadesignlab.com/works.html" class="project reveal" data-cursor="View">
+              <div class="project__media"><img src="assets/img/portfolio1.jpg" alt="Leo Payment Solutions website" loading="lazy" /></div>
+              <div class="project__info">
+                <h4>Leo Payment Solutions</h4>
+                <p class="project__meta">Web Design <i></i> Fintech</p>
+                <p class="project__desc">A product website showcasing a range of innovative ATMs with a clear, bold layout.</p>
+              </div>
+              <span class="arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+            </a>
+            <a href="https://karmadesignlab.com/works.html" class="project reveal" data-delay="0.1" data-cursor="View">
+              <div class="project__media"><img src="assets/img/portfolio5.jpg" alt="Vivahha Wedding Planners print design" loading="lazy" /></div>
+              <div class="project__info">
+                <h4>Vivahha</h4>
+                <p class="project__meta">Graphic Design <i></i> Print</p>
+                <p class="project__desc">Festive print collateral for a wedding planning brand, rich with colour and tradition.</p>
+              </div>
+              <span class="arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WHY CHOOSE US ============ -->
+      <section class="why dark">
+        <div class="container">
+          <div class="section-head section-head--offset">
+            <p class="label">{Why choose us}</p>
+            <h2 class="title"><span class="line">Your goals,</span><span class="line line--dim">our priority</span></h2>
+          </div>
+          <div class="why__grid">
+            <div class="why-card why-card--img-top reveal">
+              <div class="why-card__img"><img src="assets/img/why-support.jpg" alt="Hand reaching toward a robotic hand" loading="lazy" /></div>
+              <div class="why-card__text">
+                <h4>Two offices, one team</h4>
+                <p>With studios in Dubai and Kochi, we keep projects moving across time zones for clients in the UAE and India.</p>
+              </div>
+            </div>
+            <div class="why-card why-card--photo reveal" data-delay="0.1">
+              <img src="assets/img/why-creative.jpg" alt="Swirling clouds of colourful ink" loading="lazy" />
+              <h4>Creativity that simply works</h4>
+            </div>
+            <div class="why-card why-card--stat reveal" data-delay="0.2">
+              <p class="why-card__num"><span class="count" data-to="100">0</span>%</p>
+              <p class="why-card__sub">Responsive, SEO friendly builds</p>
+              <div class="bars" aria-hidden="true">
+                <i style="--h:6%"></i><i style="--h:9%"></i><i style="--h:12%"></i><i style="--h:18%"></i><i style="--h:24%"></i><i style="--h:33%"></i><i style="--h:42%"></i><i style="--h:54%"></i><i style="--h:68%"></i><i style="--h:84%"></i><i style="--h:100%"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ IMPACT + TESTIMONIALS (curtain) ============ -->
+      <div class="curtain">
+        <section class="impact dark">
+          <div class="impact__bg" aria-hidden="true"><img src="assets/img/impact.jpg" alt="" /></div>
+          <div class="container impact__inner">
+            <div class="section-head">
+              <p class="label">{Impact}</p>
+              <h2 class="title"><span class="line">Our impact</span><span class="line line--dim">in numbers</span></h2>
+            </div>
+            <div class="stats">
+              <div class="stat"><p class="stat__num odometer" data-value="250" data-suffix="+">250+</p><p class="stat__label">Websites launched</p></div>
+              <span class="stat__dot"></span>
+              <div class="stat"><p class="stat__num odometer" data-value="98" data-suffix="%">98%</p><p class="stat__label">Client retention rate</p></div>
+              <span class="stat__dot"></span>
+              <div class="stat"><p class="stat__num odometer" data-value="9" data-suffix="+">9+</p><p class="stat__label">Years of creative craft</p></div>
+            </div>
+            <p class="impact__note reveal">From startups to established businesses, we design websites and identities that drive real growth.</p>
+          </div>
+        </section>
+
+        <section class="testimonials">
+          <div class="container">
+            <div class="section-head section-head--offset">
+              <p class="label">{Testimonials}</p>
+              <h2 class="title"><span class="line">Clients stay with</span><span class="line line--dim">us for years</span></h2>
+            </div>
+            <div class="t-grid">
+              <div class="t-card t-card--rating reveal">
+                <p class="t-rating">4.9</p>
+                <div class="stars" aria-label="Rated 4.9 out of 5">
+                  <svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg>
+                </div>
+                <p class="t-small">100+ reviews</p>
+              </div>
+
+              <div class="t-card t-card--quote reveal" data-delay="0.1" data-cursor="Next">
+                <div class="t-dots" role="tablist"></div>
+                <div class="t-slides">
+                  <figure class="t-slide is-active">
+                    <blockquote>"Karma Design Lab rebuilt our website from the ground up. It's faster, it finally works on mobile, and enquiries started coming in within weeks."</blockquote>
+                    <figcaption><img src="assets/img/avatar1.jpg" alt="" /><span><b>Aisha Rahman</b>Marketing Lead, Dubai</span></figcaption>
+                  </figure>
+                  <figure class="t-slide">
+                    <blockquote>"They handled our WooCommerce store, hosting and SEO under one roof. Honest advice, clear timelines and no surprises on the invoice."</blockquote>
+                    <figcaption><img src="assets/img/avatar2.jpg" alt="" /><span><b>Rahul Menon</b>Founder, Kochi</span></figcaption>
+                  </figure>
+                  <figure class="t-slide">
+                    <blockquote>"The brand identity they designed gave our business the premium feel we were after. The team genuinely cares about the craft."</blockquote>
+                    <figcaption><img src="assets/img/avatar3.jpg" alt="" /><span><b>Sarah Thomas</b>Director, Abu Dhabi</span></figcaption>
+                  </figure>
+                  <figure class="t-slide">
+                    <blockquote>"From the first call to launch day, communication was effortless. Our new site matches the quality of the service we offer."</blockquote>
+                    <figcaption><img src="assets/img/avatar4.jpg" alt="" /><span><b>Meera Nair</b>Owner, Ernakulam</span></figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <div class="t-card t-card--award reveal" data-delay="0.2">
+                <h5>Proudly serving</h5>
+                <p class="t-award">UAE &amp;<br />India</p>
+                <svg class="asterisk asterisk--big" viewBox="0 0 100 100" aria-hidden="true">
+                  <rect x="40" y="0" width="20" height="100" rx="2" />
+                  <rect x="40" y="0" width="20" height="100" rx="2" transform="rotate(45 50 50)" />
+                  <rect x="40" y="0" width="20" height="100" rx="2" transform="rotate(90 50 50)" />
+                  <rect x="40" y="0" width="20" height="100" rx="2" transform="rotate(135 50 50)" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ BLOG ============ -->
+      <section class="blog dark">
+        <div class="sheen sheen--c" data-parallax="-0.1" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head section-head--split section-head--end">
+            <div>
+              <p class="label">{Blogs}</p>
+              <h2 class="title"><span class="line">Notes from</span><span class="line line--dim">the studio</span></h2>
+            </div>
+            <a href="https://karmadesignlab.com/" class="btn btn--white"><span class="roll">View all blogs</span></a>
+          </div>
+          <div class="posts">
+            <a href="#" class="post reveal" data-cursor="Read">
+              <div class="post__media"><img src="assets/img/blog1.jpg" alt="Abstract 3D spiral" loading="lazy" /><span class="arrow-btn"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></span></div>
+              <h4>SEO Is the New Advertising</h4>
+              <p>Why search visibility now matters as much as any paid campaign.</p>
+            </a>
+            <a href="#" class="post reveal" data-delay="0.1" data-cursor="Read">
+              <div class="post__media"><img src="assets/img/blog2.jpg" alt="Abstract purple wave" loading="lazy" /><span class="arrow-btn"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></span></div>
+              <h4>Hosting Makes or Breaks Speed</h4>
+              <p>All the optimisation in the world can't save a site on a slow server.</p>
+            </a>
+            <a href="#" class="post reveal" data-delay="0.2" data-cursor="Read">
+              <div class="post__media"><img src="assets/img/blog3.jpg" alt="Abstract dark fluid shapes" loading="lazy" /><span class="arrow-btn"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></span></div>
+              <h4>Open Source or Custom Build?</h4>
+              <p>How to choose between WordPress, Joomla and a bespoke platform.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CTA / CONTACT ============ -->
+      <section class="cta" id="contact">
+        <div class="cta__bg" data-parallax="0.18"><img src="assets/img/bg-image.jpg" alt="" /></div>
+        <form class="cta__form reveal" novalidate>
+          <h3>Let's get in touch!</h3>
+          <label>Name<input type="text" name="name" placeholder="Jane Smith" required /></label>
+          <label>Email<input type="email" name="email" placeholder="jane@company.com" required /></label>
+          <label>Company name<input type="text" name="company" placeholder="Your company" /></label>
+          <label class="check"><input type="checkbox" name="consent" /><span class="check__box"></span>I agree to receive marketing emails</label>
+          <button type="submit" class="btn btn--black btn--block"><span class="roll">Submit</span></button>
+          <p class="cta__status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="faq dark">
+        <div class="container faq__inner">
+          <div class="section-head">
+            <p class="label">{FAQ}</p>
+            <h2 class="title"><span class="line">Questions ?</span><span class="line line--dim">answered</span></h2>
+          </div>
+          <div class="faq__list">
+            <div class="faq__item">
+              <button class="faq__q" aria-expanded="false">Where are you based?<i></i></button>
+              <div class="faq__a"><p>Our Dubai office is at #501, Al Mossa Tower, 1 Sheikh Zayed Road, and our Kerala studio is at No 25/525 I A, Edappally, Kochi – 682024.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" aria-expanded="false">Can you build on WordPress or Joomla?<i></i></button>
+              <div class="faq__a"><p>Absolutely. If you want your site on an open source technology such as WordPress or Joomla, we are more than happy to build it.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" aria-expanded="false">Do you build e-commerce stores?<i></i></button>
+              <div class="faq__a"><p>Yes. We've built stores on a wide range of platforms including Magento, WooCommerce, OpenCart, Zen Cart and CS-Cart.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" aria-expanded="false">Will my website be SEO friendly and mobile ready?<i></i></button>
+              <div class="faq__a"><p>Every site we ship is designed for both desktop and mobile, following the most modern trends and SEO best practices from day one.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" aria-expanded="false">Do you offer hosting as well?<i></i></button>
+              <div class="faq__a"><p>Yes. Performance tuning is pointless without good hosting, so we offer reliable hosting services to back every site we build.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" aria-expanded="false">Do you handle graphic design and branding?<i></i></button>
+              <div class="faq__a"><p>We do: logos, identities, brochures and print collateral that are both attractive and coherent to any user.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" aria-expanded="false">How do I get a quote?<i></i></button>
+              <div class="faq__a"><p>Call our Dubai office on +971 55 359 3937, Kerala on +91 90721 84148, or email sales@karmadesignlab.com and we'll get back to you.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" aria-expanded="false">Are you hiring?<i></i></button>
+              <div class="faq__a"><p>We always seek and appreciate experienced, authentic consultants who are interested in joining our team. Send your portfolio to design@karmadesignlab.com.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer dark">
+      <div class="sheen sheen--d" aria-hidden="true"></div>
+      <div class="container footer__inner">
+        <div class="footer__top">
+          <p class="footer__about">Karma Design Lab is a modern web design company creating elegant, engaging, SEO friendly websites for desktop and mobile.</p>
+          <div class="footer__cols">
+            <div>
+              <p class="label">Navigation</p>
+              <ul class="footer__nav">
+                <li><a href="#top"><span class="roll">Home</span></a></li>
+                <li><a href="#about"><span class="roll">About</span></a></li>
+                <li><a href="#services"><span class="roll">Services</span></a></li>
+                <li><a href="#works"><span class="roll">Works</span></a></li>
+                <li><a href="#contact"><span class="roll">Contact us</span></a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="label">Connect</p>
+              <ul class="footer__social">
+                <li><a href="https://www.facebook.com/karmadesignlab" target="_blank" rel="noopener"><span class="roll">Facebook</span></a></li>
+                <li><a href="https://karmadesignlab.com/" target="_blank" rel="noopener"><span class="roll">Twitter</span></a></li>
+                <li><a href="https://karmadesignlab.com/" target="_blank" rel="noopener"><span class="roll">LinkedIn</span></a></li>
+                <li><a href="https://karmadesignlab.com/" target="_blank" rel="noopener"><span class="roll">Instagram</span></a></li>
+              </ul>
+              <p class="label footer__label2">Say hello</p>
+              <p class="footer__contact"><a href="mailto:sales@karmadesignlab.com">sales@karmadesignlab.com</a><br /><a href="tel:+971553593937">+971 55 359 3937</a><br /><a href="tel:+919072184148">+91 90721 84148</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="footer__brand" aria-label="Karma Design Lab"><h3 class="fit-text" aria-hidden="true">KARMADESIGNLAB</h3></div>
+        <div class="footer__bottom"><span>© <span class="year">2026</span> Karma Design Lab. All rights reserved.</span><span>Dubai · Kochi</span></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script type="module" src="js/hero-voxel.js"></script>
+</body>
+</html>
