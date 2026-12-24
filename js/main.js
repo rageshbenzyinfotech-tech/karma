@@ -407,7 +407,8 @@
         email.classList.add("invalid");
         ok = false;
       }
-      status.className = "cta__status " + (ok ? "ok" : "err");
+      status.classList.toggle("ok", ok);
+      status.classList.toggle("err", !ok);
       status.textContent = ok
         ? `Thanks ${name.value.trim().split(" ")[0]}! We'll be in touch within one business day.`
         : "Please add your name and a valid email address.";
