@@ -388,12 +388,109 @@
   });
 
   /* =========================================================
-     CONTACT FORM (front-end only)
+     CONTACT FORM — emails enquiries to sales@karmadesignlab.com
+     via FormSubmit (no backend needed); falls back to mailto:
      ========================================================= */
+  const ENQUIRY_TO = "sales@karmadesignlab.com";
   const form = $(".cta__form");
   if (form) {
     const status = $(".cta__status", form);
-    form.addEventListener("submit", (e) => {
+    const submitBtn = $('button[type="submit"]', form);
+
+    // honeypot: real visitors never see or fill this field, spam bots do
+    const honey = document.createElement("input");
+    Object.assign(honey, { type: "text", name: "_honey", tabIndex: -1, autocomplete: "off" });
+    honey.setAttribute("aria-hidden", "true");
+    honey.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0";
+    form.appendChild(honey);
+
+    const setStatus = (msg, ok) => {
+      status.textContent = msg;
+      status.classList.toggle("ok", ok === true);
+      status.classList.toggle("err", ok === false);
+    };
+
+    // collect the form into readable label/value pairs
+    function collect() {
+      const fd = new FormData(form);
+      const get = (k) => (fd.get(k) || "").toString().trim();
+      return {
+        Name: get("name"),
+        Email: get("email"),
+        Company: get("company"),
+        Phone: get("phone"),
+        Services: fd.getAll("services").join(", "),
+        Budget: get("budget"),
+        Timeline: get("timeline"),
+        Message: get("message"),
+        "Wants updates": fd.get("consent") ? "Yes" : "No",
+        Page: get("source") || document.title,
+        URL: location.href,
+      };
+    }
+
+    /* ---------- success popup ---------- */
+    let modal, lastFocus;
+    function buildModal() {
+      modal = document.createElement("div");
+      modal.className = "modal";
+      modal.setAttribute("aria-hidden", "true");
+      modal.innerHTML = `
+        <div class="modal__backdrop" data-close></div>
+        <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
+          <button class="modal__x" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+          <div class="modal__icon" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-15" /></svg></div>
+          <p class="label">{Enquiry sent}</p>
+          <h3 class="modal__title" id="modal-title"></h3>
+          <p class="modal__text" id="modal-text">Your enquiry has reached our team at sales@karmadesignlab.com. We'll get back to you within one business day.</p>
+          <div class="modal__actions">
+            <button type="button" class="btn btn--accent" data-close><span class="roll">Done</span><svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></button>
+            <a href="tel:+919072184148" class="modal__call">Need it sooner? Call +91 90721 84148</a>
+          </div>
+        </div>`;
+      document.body.appendChild(modal);
+      splitChars($(".roll", modal), "roll__l");
+      modal.addEventListener("click", (e) => {
+        if (e.target.closest("[data-close]")) closeModal();
+      });
+      modal.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+        if (e.key === "Tab") {
+          // keep focus inside the dialog
+          const f = $$("button, a", modal);
+          const i = f.indexOf(document.activeElement);
+          if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+        }
+      });
+    }
+    function showSuccess(firstName) {
+      if (!modal) buildModal();
+      $(".modal__title", modal).textContent = `Thank you, ${firstName}!`;
+      lastFocus = document.activeElement;
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      requestAnimationFrame(() => modal.classList.add("is-open"));
+      setTimeout(() => $(".btn--accent", modal).focus(), 350);
+    }
+    function closeModal() {
+      if (!modal || !modal.classList.contains("is-open")) return;
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    }
+
+    function mailtoFallback(data) {
+      const body = Object.entries(data)
+        .filter(([, v]) => v)
+        .map(([k, v]) => `${k}: ${v}`)
+        .join("\n");
+      const subject = `New enquiry from ${data.Name}`;
+      window.location.href = `mailto:${ENQUIRY_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = form.elements.name;
       const email = form.elements.email;
@@ -407,12 +504,39 @@
         email.classList.add("invalid");
         ok = false;
       }
-      status.classList.toggle("ok", ok);
-      status.classList.toggle("err", !ok);
-      status.textContent = ok
-        ? `Thanks ${name.value.trim().split(" ")[0]}! We'll be in touch within one business day.`
-        : "Please add your name and a valid email address.";
-      if (ok) form.reset();
+      if (!ok) return setStatus("Please add your name and a valid email address.", false);
+      if (honey.value) return; // bot
+
+      const data = collect();
+      const first = data.Name.split(" ")[0];
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = "0.6";
+      setStatus("Sending your enquiry…");
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${ENQUIRY_TO}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            ...data,
+            _subject: `New enquiry from ${data.Name}${data.Company ? " (" + data.Company + ")" : ""}`,
+            _replyto: data.Email,
+            _template: "table",
+            _captcha: "false",
+          }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === false || json.success === "false") throw new Error(json.message || res.status);
+        setStatus("");
+        form.reset();
+        showSuccess(first);
+      } catch (err) {
+        setStatus(`We couldn't send it automatically, so your email app is opening with the enquiry filled in. Or write to ${ENQUIRY_TO}.`, false);
+        mailtoFallback(data);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = "";
+      }
     });
   }
 
@@ -502,7 +626,7 @@
     window.addEventListener(
       "wheel",
       (e) => {
-        if (e.ctrlKey || document.body.classList.contains("menu-open")) return;
+        if (e.ctrlKey || document.body.classList.contains("menu-open") || document.body.classList.contains("modal-open")) return;
         e.preventDefault();
         const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
         if (!animating) target = window.scrollY;
