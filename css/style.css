@@ -216,7 +216,6 @@ button:hover .roll__l,
   display: flex;
   align-items: center;
   gap: 32px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   opacity: 0;
   transform: translateY(-20px);
   transition: opacity 0.9s var(--ease-out) 0.2s, transform 0.9s var(--ease-out) 0.2s;
